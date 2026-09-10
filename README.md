@@ -1,247 +1,133 @@
-# Inventivus 0.1.0 — Windows
+Build a professional engineering portfolio website for NSET (North Shore Engineering Team), a research and build venture based in Highland Park, IL. The design language should feel like a serious aerospace/defense company website — think SpaceX, Relativity Space, or Anduril — dark, minimal, technical, authoritative. NOT a generic template. NO vibecoded aesthetics (no rainbow gradients, no glassmorphism blobs, no confetti animations).
 
-**Engineering mission control.** Projects, structural calculators, machine
-architectures, version control, and an AI assistant named Athena — in one desktop
-app that runs entirely on your own machine.
+Draw heavy inspiration from Lando Norris's personal website (landonauto.com) for the interaction style: elements that reveal themselves on hover, cursor-reactive subtle parallax, text that wipes/fades in on scroll, clean white-on-dark typography with confident negative space.
 
 ---
 
-## Download
-
-| File | Edition | Size |
-| ---- | ------- | ---- |
-| `Inventivus-Setup-0.1.0.exe` | **Standard** — free tier, Pro unlocked by licence | 144 MB |
-| `Inventivus-Unlocked-Setup-0.1.0.exe` | **Unlocked** — every feature on, no licence needed | 144 MB |
-
-Most people want **Standard**. The two editions install side by side and do not
-overwrite each other, so you can evaluate with Unlocked and keep Standard.
-
-### Requirements
-
-- Windows 10 or 11, 64-bit
-- ~600 MB free disk space after install
-- 8 GB RAM (16 GB recommended if you run a local AI model)
-- No internet connection required for normal use
-- Nothing else to install — no Node.js, no Python, no database
+TECH STACK
+- React + TypeScript + Vite
+- Tailwind CSS
+- Framer Motion for all animations
+- Firebase Auth (Google OAuth only) + Firestore for project data
+- Lucide icons
+- React Router
 
 ---
 
-## Install
+DESIGN SYSTEM
 
-1. Run the `.exe`.
-2. Windows SmartScreen may say **"Windows protected your PC."** This build is not
-   code-signed yet. Click **More info → Run anyway**.
-3. Choose an install directory (or accept the default).
-4. Shortcuts are created on the Desktop and in the Start menu.
+Color palette:
+- Background: #0A0A0A (near black)
+- Surface: #111111
+- Border: #1E1E1E
+- Primary accent: #E8E8E0 (off-white)
+- Secondary text: #6B6B6B
+- Active status: #4ADE80 (green)
+- Done status: #60A5FA (blue)
+- Abandoned status: #F87171 (red)
+- Ghost Works accent: #7C3AED (deep violet, used sparingly)
 
----
+Typography:
+- Headings: "Space Grotesk" (Google Fonts) — tracking tight, weight 600
+- Body: "Inter" — weight 400/500
+- Monospace labels/tags: "JetBrains Mono" — for status badges, project IDs, coordinates
 
-## First launch
+Layout: Full-width sections. Max content width 1280px, centered. Generous whitespace. Everything flush and grid-aligned.
 
-**1 · Licence agreement.** The EULA is shown before anything else. Declining closes
-the app.
-
-**2 · Onboarding wizard**, four steps:
-
-| Step | What it asks |
-| ---- | ------------ |
-| Welcome | Nothing — an overview |
-| AI model | Which provider Athena should use (see below) |
-| Licence | A licence token, if you have one. **Skippable** — you land on the free tier |
-| Launch | Confirms and opens the app |
-
-You can re-run onboarding at any time from **Settings**.
-
-> Inventivus never asks for a card number, and there is no account to create. A
-> licence token is a signed statement of entitlement, nothing more.
+Cursor: custom cursor — small white dot (8px) + slightly larger ring (24px) that follows with a small lag. Ring expands and inverts on hover over interactive elements.
 
 ---
 
-## Setting up Athena
-
-Athena is the built-in assistant. Pick a provider during onboarding or later in
-**Settings → AI**.
-
-| Provider | What you need | Runs offline |
-| -------- | ------------- | ------------ |
-| **Ollama** *(recommended)* | Install from [ollama.com](https://ollama.com), then run `ollama pull llama3` | ✅ |
-| **LM Studio** | Run LM Studio with its OpenAI-compatible server enabled | ✅ |
-| **OpenAI** | Your API key | ✕ |
-| **Anthropic** | Your API key | ✕ |
-
-If you use a hosted provider, the key is stored encrypted on your machine and is
-only ever sent to that provider. Requests go out from the app's local backend, not
-from the interface, so the key never reaches the window you're looking at.
-
-Skipping this step is fine — everything except Athena works without it.
+GLOBAL SCROLL ANIMATIONS (Framer Motion)
+- All section headings: staggered character-by-character reveal (opacity 0→1, y: 20→0, staggerChildren: 0.03s)
+- Cards and content blocks: fade + translateY(40px→0) on scroll enter (viewport: once: true, margin: "-100px")
+- Horizontal scroll sections: use overflow-x: auto with snap scrolling for project card rows
+- A thin progress bar at the very top of the viewport tracks scroll position (accent color)
 
 ---
 
-## Free and Pro
+PAGES & SECTIONS
 
-| | Free | Pro |
-| --- | --- | --- |
-| Projects | up to 5 | unlimited |
-| Integrations | up to 3 | unlimited |
-| Version control (git + entity history) | ✅ | ✅ |
-| Collaboration | ✅ | ✅ |
-| HUD: status, activity, history, Athena | ✅ | ✅ |
-| Calculators — truss FEM, beam, buckling, co-simulation | — | ✅ |
-| Machines — architecture layout and simulation | — | ✅ |
-| HUD live help, project structure, focus tools | — | ✅ |
+ADMIN PANEL
+At the top, right be the authenticate button, there should be a sign-in button. If a user signs in under the email Kaikaimaki18@gmail.com , that user should automatically be “website owner”. In the ADMIN panel (should show up once admin or owner signs in), authenticated people should be able to add projects (say which branch each project goes into, blurb about it, upload files, if it’s visible to the public or not, etc.) The admins and owners should also be able to choose who can access the website as an admin (by putting in their email and then listing their role, member, admin, branch head). Branch heads get the same privileges as admins.
 
-**Version control and collaboration are free on purpose.** If a subscription lapses
-you can still open every project and reach its full history.
+## 1. HERO SECTION
+Full-viewport dark hero. Centered. Large staggered text reveal:
+  Line 1 (mono, small, #6B6B6B): "NSET / HIGHLAND PARK, IL"
+  Line 2 (Space Grotesk, 6-8vw, white): "North Shore"
+  Line 3 (Space Grotesk, 6-8vw, white): "Engineering Team"
+  Line 4 (body, #6B6B6B, max-w-lg, centered): "Independent research and build venture spanning aerospace propulsion, UAV systems, embedded software, and classified advanced R&D."
 
-**Limits apply to creating things, not keeping them.** If you drop from Pro to free
-holding nine projects, all nine stay open and editable — you just can't add a tenth
-until you're back under the cap or back on Pro.
+Subtle animated background: a very slow-moving grid of fine dots (canvas or CSS) that reacts slightly to mouse position (parallax, max 8px shift). The grid should be barely visible — opacity 0.07.
 
-### Getting Pro
-
-1. Open **Upgrade** in the sidebar and click **Upgrade to Pro**. Checkout opens in
-   your browser. The current price and any trial are shown before you pay.
-2. You'll receive a **licence token**.
-3. Paste it into **Settings → Billing** (or the Licence step of onboarding).
-
-The token is checked cryptographically, refreshes itself while you're online, and
-keeps working offline. Manage or cancel your subscription through the billing
-portal, reachable from the same Upgrade screen.
+Scroll indicator: a small downward chevron that pulses gently, disappears after first scroll.
 
 ---
 
-## Using the app
+## 2. NAVIGATION (sticky, top)
+Dark frosted bar. Left: "NSET" monogram in Space Grotesk 600. Right: nav links — Rocketry · UAV · Byte · [ghost icon/dot] · Sign In
 
-- **Mission** — telemetry and status across your projects.
-- **Projects** — create, invite teammates, join a shared project, track status.
-- **Calculators** — truss FEM, beam, buckling, and co-simulation, with live charts.
-- **Machines** — lay out an architecture and drive simulations from it.
-- **Version control** — real git repos plus entity-level history, per project.
-- **Integrations** — register any program (CAD tool, simulator, terminal) by its
-  executable path, launch it, and get a HUD in front of it.
-- **Athena** — full page, or a floating dock anywhere in the app.
-- **Search** — press <kbd>Ctrl</kbd>+<kbd>K</kbd> for the command palette.
+The Ghost Works link should be:
+- Just a small ◈ symbol (or similar subtle glyph) with no text label
+- Hovering shows a tooltip "Classified" in mono font
+- No further indication of what it is to unauthenticated users
 
-### The HUD
-
-Launch an integration and a small heads-up display appears in front of it, showing
-teammates, recent history, and Athena with that application as context.
-
-Click anywhere on the strip to expand or collapse it. Drag the grip on the left to
-move it; the `—` button minimises it to a handle. Size, opacity, corner, and which
-panels appear are all in **Settings → HUD**.
-
-**Four behaviours that are intentional, not faults:**
-
-- The HUD **hides when its application is minimised** and returns with it.
-- **Clicking the HUD brings that application forward** — the two travel together.
-- An application that pins itself on top (a licensing prompt, a media player)
-  **wins**. The HUD is one Alt+Tab away.
-- **Exclusive-fullscreen** DirectX composites nothing over it, HUD included. Switch
-  the application to borderless-windowed.
-
-The HUD is Windows-only. Launched applications keep running if you close
-Inventivus, so quitting can never take down a CAD session with unsaved work.
-
-### Keyboard
-
-| Shortcut | Action |
-| -------- | ------ |
-| <kbd>Ctrl</kbd>+<kbd>K</kbd> | Command palette / global search |
-| <kbd>Esc</kbd> | Close palette or dialog |
-| <kbd>Enter</kbd> | Send to Athena |
-| <kbd>Shift</kbd>+<kbd>Enter</kbd> | New line in the Athena composer |
-
-The HUD deliberately has **no global shortcut** — every chord worth having is
-already in use by the CAD tools it sits over.
+Sign In button: minimal outlined button. On click: Google OAuth popup (Firebase). If the user is authenticated and authorized (see Auth section), it becomes their avatar + "Admin" or "Member" badge.
 
 ---
 
-## Your data
+## 3. DIVISION SECTIONS
+Four sections in this order: Rocketry, UAV, Byte, then Ghost Works last (special treatment — see below).
 
-Everything lives in one folder outside the install directory:
+Each Division Section layout:
+- Full-width section, min-height 100vh
+- Left side (~40%): sticky division info panel while scrolling through projects
+  - Small mono label: "DIVISION I" / "DIVISION II" / "DIVISION III"
+  - Large heading: division name
+  - One-line description
+  - Project count badge: "04 Projects" etc.
+- Right side (~60%): vertically scrolling project cards
 
-```
-%APPDATA%\Inventivus\
-├── inventivus.db        Projects, history, simulation runs, search index
-├── config.enc           Your settings and AI key — AES-256-GCM encrypted
-└── .inventivus.key      The key that decrypts it, generated on first launch
-```
+USER CARDS:
+Opening a project should show a list of the engineers who worked on the project. Clicking on that engineers name should open up a sub-page for that engineer (their portfolio) with a radial chart showing what skills they are good at (design, programming, CAD, innovation, mathematics, inventions, etc.) All of the data and the blurbs about them should be setup in settings (admin panel)
 
-*(The Unlocked edition uses `%APPDATA%\Inventivus Unlocked\`.)*
+PROJECT CARDS:
+Each card: dark surface (#111111), 1px border (#1E1E1E), rounded-lg, padding 24px
+- Project ID in mono (top left, #6B6B6B): e.g. "NSET-RKT-001"
+- Status badge (top right): pill with color-coded dot + label ("Active", "Done", "Abandoned", "On Hold")
+- Project title (Space Grotesk, 20px, white)
+- Short description (Inter, #6B6B6B, 3 lines max)
+- Tags: small mono pills for tech/discipline
+- Image gallery strip: if photos exist, show horizontal scrollable row of thumbnails. Clicking opens a lightbox.
+- Hover effect: card border brightens to #3E3E3E, a subtle white gradient sweeps across the card top edge, title shifts up 2px. Smooth 200ms transition.
 
-**To back up**, copy that whole folder while the app is closed. Both files are
-needed — `config.enc` cannot be read without `.inventivus.key`.
+Pre-populate with these projects (admins can edit/add later):
 
-**Uninstalling does not delete it.** Reinstalling picks your work back up. To
-remove everything, delete the folder by hand after uninstalling.
+ROCKETRY:
+1. Jupiter V Flight Computer · Active · ATmega328P-based rocket FC with BMP280 altimeter, MPU-6050 IMU, GPS, 433MHz telemetry, 4-channel ejection MOSFET outputs, SD logging. Tags: PCB-Design, Embedded, AVR, RF-Telemetry
+2. Linear Aerospike Engine · Active · Kerosene/LOX linear aerospike with TEG waste-heat recovery. Exit velocity ~1,964 m/s, Isp ~200s. Tags: Propulsion, CFD, Thermodynamics
+3. H₂ Aerospike UAV · Concept · X-33/F-22 hybrid airframe, 4800mm length, H₂/O₂ propellant, linear aerospike nozzle. Tags: Airframe, Propulsion, Hydrogen
 
-### What leaves your machine
+UAV:
+1. SAD-3 · Active · 1.8m wingspan MQ-9 Reaper replica. SpeedyBee F405 Wing Mini, iNav 9.0.2, twin DJI 2212/920KV motors, Futaba T8J, 4S 12.2Ah LiPo, analog FPV. Tags: Autopilot, FPV, iNav, Fixed-Wing
+2. SAD-3 EM Launcher · Active · Electromagnetic coilgun-style catapult launch assist. PVC/copper coil, capacitor bank from 12V supply, target 45mph launch velocity. Tags: Electromagnetics, Launch-Systems
 
-| | |
-| --- | --- |
-| Projects, files, simulations, history | **Never leave.** No cloud storage, no telemetry, no analytics |
-| Athena messages | Only to the provider you chose. Nowhere at all with Ollama or LM Studio |
-| Payment | Handled by Stripe in your browser. The app never sees a card number |
-| Collaboration | Only when you explicitly join a shared project |
-
----
-
-## Updating
-
-Download the newer installer and run it over your existing install. Your data
-folder is untouched. There is no auto-updater in 0.1.0.
-
----
-
-## Troubleshooting
-
-**SmartScreen blocks the installer.**
-Expected — the build isn't code-signed. **More info → Run anyway.**
-
-**The app opens to a blank window, or reports a backend error.**
-Inventivus runs a small local server as a child process; it restarts itself up to
-five times before giving up. Quit fully and reopen. If it persists, check
-`%APPDATA%\Inventivus\app.err.log` and include it in a bug report.
-
-**Athena says no model is configured.**
-Set a provider in **Settings → AI**. If you picked Ollama, confirm it's running —
-open `http://localhost:11434` in a browser — and that you've pulled a model
-(`ollama pull llama3`).
-
-**A launched app has no HUD.**
-Some launchers hand off to a different process (Store apps, Autodesk updater shims,
-Java apps). Inventivus also matches on executable name, but a few will still slip
-past. The app itself launches normally regardless.
-
-**The HUD won't come to the front over an elevated app.**
-Windows refuses to let a normal-privilege window sit in front of an elevated one.
-Run Inventivus as administrator, or the CAD tool without elevation.
-
-**"You've reached the free limit."**
-5 projects and 3 integrations on the free tier. Archive something or upgrade — the
-message shows your current usage.
-
-**A feature returns a payment-required error.**
-Calculators and Machines are Pro. Check **Settings → Billing** that your token is
-present and valid.
+BYTE:
+1. Inventivus · Active · Electron + React + TypeScript engineering mission control platform. Ontology Graph, Simulations, Workflows, Athena AI persona, native OS process overlay system. Tags: Electron, React, TypeScript, SQLite, AI
+2. STOCKMIND · Active · AI stock intelligence desktop app. Cytoscape.js knowledge graph, 14+ live data sources, Claude-powered signal engine. Tags: Finance, Electron, AI, Cytoscape
+3. LocalForge · Done · Local LLM desktop tool with Electron + Fastify bridge. Solved packaged .exe server launch via esbuild bundling. Tags: Electron, LLM, Ollama, Node
 
 ---
 
-## Uninstalling
+## 4. GELATO (special treatment)
 
-**Settings → Apps → Inventivus → Uninstall**, or the Start menu entry.
+This section should feel like you've found something you weren't supposed to find.
 
-The Standard and Unlocked editions uninstall independently. Neither touches
-`%APPDATA%`; delete that folder yourself if you want a clean slate.
+Visual treatment:
+- Background shifts to a very dark violet (#0D0A14)
+- Section header text is partially obscured — the word "GELATO" renders with a subtle glitch/noise shader (CSS or canvas) that flickers every few seconds. Not overdone — just enough to feel unstable.
+- A single line of body text: "Advanced research division. Access restricted." in mono, dim, centered.
+- Below that: a locked card grid (3 cards, blurred backgrounds, padlock icons over them, project names barely legible through the blur)
+- At the very bottom of the page, below the locked cards: a small "[ ◈ Authenticate ]" button. Clean, minimal.
 
----
 
-## Support
-
-Include your version (`0.1.0`), your edition (Standard or Unlocked), your Windows
-version, and `%APPDATA%\Inventivus\app.err.log` when reporting a problem.
-
----
-
-© Inventivus. All rights reserved. Licensed under the EULA shown on first launch.
