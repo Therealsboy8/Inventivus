@@ -1,0 +1,128 @@
+name: Build & Publish Release
+
+# Builds the Inventivus **Standard** installers from the PRIVATE source repo on
+# THIS public repo's runners (public repos get free, unlimited Actions minutes —
+# macOS included) and publishes them to THIS repo's Releases.
+#
+# The app SOURCE CODE never lives in this repo. It is checked out onto the
+# ephemeral GitHub runner from the private repo using a read-only token, built,
+# and discarded when the job ends — nothing source is committed here. The only
+# file this repo holds is this workflow (CI config).
+#
+# Only the STANDARD edition is built/published here. The fully-unlocked edition
+# is never published publicly.
+#
+# ── ONE-TIME SETUP (required) ────────────────────────────────────────────────
+# In THIS repo → Settings → Secrets and variables → Actions → New repository
+# secret:
+#   name:  SOURCE_REPO_TOKEN
+#   value: a fine-grained Personal Access Token with **Contents: Read** on
+#          Therealsboy8/Inventivus-Programming-Developer-Version (the private
+#          source). The built-in GITHUB_TOKEN can read only THIS repo, so a PAT
+#          is required to fetch the private source.
+# (Publishing to this repo's own Releases uses the built-in GITHUB_TOKEN — the
+#  `contents: write` permission below — so no second publish token is needed.)
+#
+# ── TRIGGER ──────────────────────────────────────────────────────────────────
+# Actions tab → "Build & Publish Release" → Run workflow → pick the private-repo
+# branch or tag to build. The release version comes from that source's
+# package.json; electron-builder creates/updates the matching vX.Y.Z release here
+# (channels: latest / latest-linux / latest-mac for electron-updater).
+#
+# ── SIGNING ──────────────────────────────────────────────────────────────────
+# Unsigned until certs exist (Windows SmartScreen, macOS Gatekeeper block). Add
+# CSC_LINK + CSC_KEY_PASSWORD (Windows/mac) and APPLE_ID + APPLE_APP_SPECIFIC_
+# PASSWORD + APPLE_TEAM_ID (mac notarise) as secrets and they switch on.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch or tag in the private source repo to build
+        required: true
+        default: feature/hosted-ai-paid-plans
+      platforms:
+        description: Which OSes to build
+        type: choice
+        default: linux + windows + macos
+        options:
+          - linux
+          - linux + windows
+          - linux + windows + macos
+
+permissions:
+  contents: write # create/update Releases on THIS public repo
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: linux
+          - os: windows-latest
+            platform: win
+          - os: macos-latest
+            platform: mac
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - name: Skip platforms not selected
+        id: gate
+        shell: bash
+        run: |
+          sel='${{ inputs.platforms }}'
+          case "${{ matrix.platform }}" in
+            linux) run=true ;;
+            win)   [[ "$sel" == *windows* ]] && run=true || run=false ;;
+            mac)   [[ "$sel" == *macos*   ]] && run=true || run=false ;;
+          esac
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "building ${{ matrix.platform }}? $run (selection: $sel)"
+
+      - name: Checkout PRIVATE source (not stored in this repo)
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: Therealsboy8/Inventivus-Programming-Developer-Version
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.SOURCE_REPO_TOKEN }}
+          path: source
+
+      - name: Set up Node.js
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: yarn
+          cache-dependency-path: source/inventivus/yarn.lock
+
+      - name: Install
+        if: steps.gate.outputs.run == 'true'
+        working-directory: source/inventivus
+        run: yarn install --frozen-lockfile
+        env:
+          ONNXRUNTIME_NODE_INSTALL: skip
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+
+      - name: Linux packaging tools
+        if: steps.gate.outputs.run == 'true' && matrix.platform == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libarchive-tools rpm fakeroot
+
+      - name: Build renderer + electron + server
+        if: steps.gate.outputs.run == 'true'
+        working-directory: source/inventivus
+        run: yarn build
+
+      - name: Package + publish STANDARD (${{ matrix.platform }})
+        if: steps.gate.outputs.run == 'true'
+        working-directory: source/inventivus
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }} # publishes to THIS public repo
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: npx electron-builder --${{ matrix.platform }} --config electron-builder.standard.js --publish always
