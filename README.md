@@ -9,6 +9,10 @@ Fastify + SQLite backend runs as a child process of the Electron main process, a
 everything — projects, simulation history, git repos, encrypted credentials — stays
 on the user's machine. There is no hosted application server.
 
+> **A note on updates:** Inventivus is getting more capable — and more complicated — with every
+> release, so new versions will take longer to arrive than they used to. Each one is tested
+> end to end before it ships; slower updates are the cost of keeping that true.
+
 
 ---
 
