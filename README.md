@@ -14,6 +14,12 @@ on the user's machine. There is no hosted application server.
 > end to end before it ships; slower updates are the cost of keeping that true.
 
 
+## 🎬 Launch film
+
+[![Inventivus launch film. Click to watch in full quality (1080p, 60 fps, 2:14)](docs/media/launch-film-preview.gif)](https://github.com/Therealsboy8/Inventivus/releases/download/v3.7.1/Inventivus-Launch-Film-1080p60.mp4)
+
+**[▶ Watch the full launch film (1080p, 60 fps, 2:14, MP4)](https://github.com/Therealsboy8/Inventivus/releases/download/v3.7.1/Inventivus-Launch-Film-1080p60.mp4)** · also attached to the [latest release](https://github.com/Therealsboy8/Inventivus/releases/latest).
+
 ---
 
 ## Changelog
