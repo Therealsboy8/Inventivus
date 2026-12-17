@@ -11,7 +11,7 @@ Your real tools, your whole project, and an AI engineer that knows what changed 
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0e1512)](#system-requirements)
 [![Downloads](https://img.shields.io/github/downloads/Therealsboy8/Inventivus/total?color=1f7a55)](https://github.com/Therealsboy8/Inventivus/releases)
 
-[**Download for Windows**](https://github.com/Therealsboy8/Inventivus/releases/latest) · [**Watch the launch film**](https://github.com/Therealsboy8/Inventivus/releases/download/v3.7.1/Inventivus-Launch-Film-1080p60.mp4) · [Release notes](https://github.com/Therealsboy8/Inventivus/releases)
+[**Download for Windows**](https://github.com/Therealsboy8/Inventivus/releases/latest) · [**Watch the launch film**](https://github.com/Therealsboy8/Inventivus/releases/latest/download/Inventivus-Launch-Film-1080p60.mp4) · [Release notes](https://github.com/Therealsboy8/Inventivus/releases)
 
 </div>
 
@@ -30,9 +30,9 @@ Inventivus does not replace the tools engineers use. It sits across them:
 
 ## Launch film
 
-[![Inventivus launch film. Click to watch in full quality](docs/media/launch-film-preview.gif)](https://github.com/Therealsboy8/Inventivus/releases/download/v3.7.1/Inventivus-Launch-Film-1080p60.mp4)
+[![Inventivus launch film. Click to watch in full quality](docs/media/launch-film-preview.gif)](https://github.com/Therealsboy8/Inventivus/releases/latest/download/Inventivus-Launch-Film-1080p60.mp4)
 
-**[▶ Watch the full launch film](https://github.com/Therealsboy8/Inventivus/releases/download/v3.7.1/Inventivus-Launch-Film-1080p60.mp4)** (1080p, 60 fps, 2:14)
+**[▶ Watch the full launch film](https://github.com/Therealsboy8/Inventivus/releases/latest/download/Inventivus-Launch-Film-1080p60.mp4)** (1080p, 60 fps, 2:14)
 
 ---
 
@@ -126,7 +126,8 @@ To report a vulnerability, email **inventivustech@gmail.com** rather than openin
 
 | Version | Date | Highlights |
 |---|---|---|
-| [3.7.1](https://github.com/Therealsboy8/Inventivus/releases/tag/v3.7.1) | 14 Dec 2026 | Security update for bundled components (React Router, cross-spawn, ws). |
+| [3.7.2](https://github.com/Therealsboy8/Inventivus/releases/tag/v3.7.2) | 16 Dec 2026 | Launch readiness: purchases tied to your GitHub account, Pro to Enterprise without a second subscription, smoother first launch and crash recovery, chat answers questions directly, website sign-in retries, team test codes. |
+| 3.7.1 | 14 Dec 2026 | Security update for bundled components (React Router, cross-spawn, ws). |
 | 3.7.0 | 14 Dec 2026 | ATHENA's consistent voice with every reply checked; Watch ATHENA stop/start; website files without a project or key; answers grounded in your project's computed results; team fixes. |
 | 3.6.5 | 12 Dec 2026 | End-to-end encrypted teams; ATHENA security hardening. |
 | 3.6.1 | 8 Dec 2026 | Local AI on integrated graphics and NPUs; a build tutor that remembers your decisions. |
