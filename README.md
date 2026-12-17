@@ -32,7 +32,7 @@ Inventivus does not replace the tools engineers use. It sits across them:
 
 [![Inventivus launch film. Click to watch in full quality](docs/media/launch-film-preview.gif)](https://github.com/Therealsboy8/Inventivus/releases/latest/download/Inventivus-Launch-Film-1080p60.mp4)
 
-**[▶ Watch the full launch film](https://github.com/Therealsboy8/Inventivus/releases/latest/download/Inventivus-Launch-Film-1080p60.mp4)** (1080p, 60 fps, 2:14)
+**[▶ Watch the full launch film](https://github.com/Therealsboy8/Inventivus/releases/latest/download/Inventivus-Launch-Film-1080p60.mp4)** (1080p, 60 fps, 2:19)
 
 ---
 
