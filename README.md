@@ -62,7 +62,7 @@ Inventivus does not replace the tools engineers use. It sits across them:
 ### Teams
 - Posts, announcements, a shared calendar, a task board and the member roster sync live between teammates' machines.
 - **End-to-end encrypted:** team content is sealed on your machine and the sync server only relays it. Every member can compare a 12-digit team security code.
-- One Enterprise subscription covers up to **35 people**. Each seat can be used on two computers.
+- Enterprise is **$35 per seat per month**, with 10 to 500 seats per team and several teams on one subscription. Each seat can be used on two computers.
 
 ---
 
@@ -82,7 +82,7 @@ Inventivus does not replace the tools engineers use. It sits across them:
 | Inventivus AI included | | ✓ | ✓ |
 | AthenaOS voice, `athena` CLI, computer use | | ✓ | ✓ |
 | Live supplier prices and stock | | ✓ | ✓ |
-| Create and run a team, task boards, discussions | | | ✓ (up to 35 seats) |
+| Create and run a team, task boards, discussions | | | ✓ (10 to 500 seats per team) |
 
 Limits apply only when you create something new. If you go over a limit after a downgrade or a restore, you keep full access to everything you already have. Version control and ATHENA are free on purpose, so a lapsed subscription never locks you out of your own work.
 
@@ -126,7 +126,8 @@ To report a vulnerability, email **inventivustech@gmail.com** rather than openin
 
 | Version | Date | Highlights |
 |---|---|---|
-| [3.7.2](https://github.com/Therealsboy8/Inventivus/releases/tag/v3.7.2) | 16 Dec 2026 | Launch readiness: purchases tied to your GitHub account, Pro to Enterprise without a second subscription, smoother first launch and crash recovery, chat answers questions directly, website sign-in retries, team test codes. |
+| [3.8.1](https://github.com/Therealsboy8/Inventivus/releases/tag/v3.8.1) | 21 Dec 2026 | Join or run more than one team, delete a team, Enterprise priced per seat, and a full security audit with fixes across billing, team encryption and ATHENA. |
+| 3.7.2 | 16 Dec 2026 | Launch readiness: purchases tied to your GitHub account, Pro to Enterprise without a second subscription, smoother first launch and crash recovery, chat answers questions directly, website sign-in retries, team test codes. |
 | 3.7.1 | 14 Dec 2026 | Security update for bundled components (React Router, cross-spawn, ws). |
 | 3.7.0 | 14 Dec 2026 | ATHENA's consistent voice with every reply checked; Watch ATHENA stop/start; website files without a project or key; answers grounded in your project's computed results; team fixes. |
 | 3.6.5 | 12 Dec 2026 | End-to-end encrypted teams; ATHENA security hardening. |
