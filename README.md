@@ -23,7 +23,7 @@ Engineering work is spread across CAD, schematics, firmware, simulation, spreads
 
 Inventivus does not replace the tools engineers use. It sits across them:
 
-- **Your native applications, with an overlay.** Launch Fusion, Blender, KiCad, VS Code or any other program from Inventivus, and a lightweight HUD follows that window with project context, recent changes and ATHENA.
+- **Your native applications, with an overlay.** Launch Fusion, Blender, KiCad, VS Code or any other program from Inventivus, and a lightweight HUD follows that window with project context, recent changes and ATHENA. It also opens by itself over the engineering apps and websites Inventivus knows.
 - **One model of the machine.** Components, connections and the documents behind them, read from your actual design files.
 - **ATHENA**, an engineering assistant that reasons across the whole project, flags what changed and who it affects, and teaches as you work.
 - **Local-first.** Projects, history and the database live on your computer. ATHENA runs fully offline on a local model if you want it to.
@@ -126,7 +126,8 @@ To report a vulnerability, email **inventivustech@gmail.com** rather than openin
 
 | Version | Date | Highlights |
 |---|---|---|
-| [3.9.0](https://github.com/Therealsboy8/Inventivus/releases/tag/v3.9.0) | 22 Dec 2026 | Inventivus AI adds GPT models, a model picker with an effort slider, prepaid credits with optional auto-renew, and daily AI limits for team members. |
+| [3.9.5](https://github.com/Therealsboy8/Inventivus/releases/tag/v3.9.5) | 23 Dec 2026 | **The Big Haul.** The HUD opens by itself over engineering apps, EasyEDA parts show their real names and values, one approval card per real problem, branches, email invites, and Claude 5.6 models. |
+| 3.9.0 | 22 Dec 2026 | Inventivus AI adds GPT models, a model picker with an effort slider, prepaid credits with optional auto-renew, and daily AI limits for team members. |
 | 3.8.1 | 21 Dec 2026 | Join or run more than one team, delete a team, Enterprise priced per seat, and a full security audit with fixes across billing, team encryption and ATHENA. |
 | 3.7.2 | 16 Dec 2026 | Launch readiness: purchases tied to your GitHub account, Pro to Enterprise without a second subscription, smoother first launch and crash recovery, chat answers questions directly, website sign-in retries, team test codes. |
 | 3.7.1 | 14 Dec 2026 | Security update for bundled components (React Router, cross-spawn, ws). |
